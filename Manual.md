@@ -12,17 +12,17 @@ Just note that if you are connecting to Microsoft SQL Server, you have to permit
 
 # Target identification 
 If you want to make a prediction based on your data in your database, you have to clarify yourself 3 things:
-1. **Target attribute**: which variable do you want to predict
-2. **Target entity**: for which entity
-3. **Target timestamp**: and when do you want to have the prediction
+  1. **Target attribute**: which variable do you want to predict
+  2. **Target entity**: for which entity
+  3. **Target timestamp**: and when do you want to have the prediction
 
 For example, let's imagine we have a database of a bank and we want to predict propensity of default (the probability that a customer is not going to pay off his/her loan). In that case the target attribute is going to be something like "isDefault". 
 
 Once we identify the target attribute in the database, we can move to another question: whom or what do we want to classify. In our bank example we can make the prediction at different levels:
-1. "loan_application_id" (an identifier of the application for a loan)
-2. "account_id" (there can be multiple applications from a single account)
-3. "customer_id" (each customer--a physical person or a company--can have multiple accounts)
-4. "physical_person_id" (a physical person can own multiple companies)
+  1. "loan_application_id" (an identifier of the application for a loan)
+  2. "account_id" (there can be multiple applications from a single account)
+  3. "customer_id" (each customer--a physical person or a company--can have multiple accounts)
+  4. "physical_person_id" (a physical person can own multiple companies)
 If we do not know for which entity to perform a prediction, it is the best to make the prediction for the smallest entity we have, because we can always aggregate predictions for smaller entities into predictions for bigger entities. Hence we go with "loan_application_id". 
 
 At last, we may optionally define a time when we want to have the prediction. In our example, we may want to have the prediction at the time of the loan application. Or we may even want to have the prediction even before the client applies for the loan (to calculate a so called "pre-approved" loan). Since it is easier to make a prediction for the loan application, we go with "application_timestamp". Nevertheless, if the prediction doesn't depend on history (like in prediction of toxicity of a molecule), target timestamp can be left unfilled.
@@ -37,8 +37,8 @@ Patterns define how to transform relational data into predictors (also known as 
 
 # Settings
 If target timestamp is defined, it is necessary to revise two parameters:
-1. **Window size**: how long history to use to make the prediction
-2. **Blackout**: how much of the most recent history to ignore
+  1. **Window size**: how long history to use to make the prediction
+  2. **Blackout**: how much of the most recent history to ignore
 
 Sometimes it can be practical to not use all the available history to make predictions. Sometimes it can be better to use just records for the last year because all older history is stored on some slow tapes... The length of the history to use is defined with window size.
 
