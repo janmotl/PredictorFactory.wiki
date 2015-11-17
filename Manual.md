@@ -21,7 +21,7 @@ For example, let's imagine we have a database of a bank and we want to predict p
 Once we identify the target attribute in the database, we can move to another question: whom or what do we want to classify. In our bank example we can make the prediction at different levels:
   1. "loan_application_id" (an identifier of the application for a loan)
   2. "account_id" (there can be multiple applications from a single account)
-  3. "customer_id" (each customer--a physical person or a company--can have multiple accounts)
+  3. "customer_id" (each customer-a physical person or a company-can have multiple accounts)
   4. "physical_person_id" (a physical person can own multiple companies)
 
 If we do not know for which entity to perform a prediction, it is the best to make the prediction for the smallest entity we have, because we can always aggregate predictions for smaller entities into predictions for bigger entities. Hence we go with "loan_application_id". 
@@ -30,7 +30,7 @@ At last, we may optionally define a time when we want to have the prediction. In
 
 Predictor Factory has a limitation that it requires that all these 3 columns are defined in a single table called **Target table**. If such table doesn't in the database, it has to be created.
 
-# Selection of the tables and columns to process
+# Selection of the tables and columns
 Since we may have a hunch about which tables and columns are useful for the prediction, and which are not, we can greatly accelerate the propositionalization by ignoring irrelevant tables and columns.
 
 # Patterns
