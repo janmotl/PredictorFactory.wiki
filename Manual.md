@@ -3,10 +3,10 @@ Predictor Factory (PF) is an application for transformation of relational data i
 
 # Connection to the database
 The database has to support JDBC connection. Currently supported databases are:
-1. Microsoft SQL Server
-2. MySQL
-3. Oracle
-4. PostgreSQL
+  1. Microsoft SQL Server
+  2. MySQL
+  3. Oracle
+  4. PostgreSQL
 
 Just note that if you are connecting to Microsoft SQL Server, you have to permit logins with passwords (by default only Windows-authentication is permitted). Also, the database can be behind a firewall. Hence, if you are having difficulties to login to the database with Predictor Factory, try to login first with some other SQL client to rule out a misconfiguration. 
 
