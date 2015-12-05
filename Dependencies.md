@@ -11,7 +11,7 @@ Note that the third party components may have their own dependencies, which are 
   * log4j: https://github.com/apache/log4j 
 
 ## Dependencies for test/
-  * RapidMiner: https://rapidminer.com/
+  * RapidMiner: https://github.com/rapidminer/rapidminer-5
 
 ## JDBC drivers for databases
   * MS SQL Server: https://msdn.microsoft.com/en-us/sqlserver/aa937724.aspx
