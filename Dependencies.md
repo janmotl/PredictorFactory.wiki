@@ -18,3 +18,14 @@ Note that the third party components may have their own dependencies, which are 
   * MySQL: http://dev.mysql.com/downloads/connector/j/
   * Oracle: http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
   * PostgreSQL: https://jdbc.postgresql.org/
+
+## License overview 
+| Library      | Author                         | License             |
+|--------------|--------------------------------|---------------------|
+| ANTLR        | Terence Parr                   | BSD                 |
+| Cloning      | Konstantinos Kougios           | Apache, 2.0         |
+| Commons Lang | The Apache Software Foundation | Apache, 2.0         |
+| Guava        | Google                         | Apache, 2.0         |
+| HikariCP     | Brett Wooldridge               | Apache, 2.0         |
+| log4j        | The Apache Software Foundation | Apache, 2.0         |
+| Rapidminer 5 | RapidMiner                     | GNU AFFERO, 3.0     |
