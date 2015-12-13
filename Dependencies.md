@@ -29,3 +29,4 @@ Note that the third party components may have their own dependencies, which are 
   * MySQL: http://dev.mysql.com/downloads/connector/j/
   * Oracle: http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
   * PostgreSQL: https://jdbc.postgresql.org/
+  * SAS: http://support.sas.com/documentation/onlinedoc/jdbc/ (just documentation - use the drivers installed together with SAS)
