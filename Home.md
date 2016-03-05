@@ -30,7 +30,7 @@ Once we identify the target attribute in the database, we can move to another qu
   1. "loan_id" (an identifier of the application for a loan)
   2. "account_id" (there could be multiple loan applications from a single account)
 
-If we do not know for which entity to perform a prediction, it is the best to make the prediction for the smallest entity we have, because we can always aggregate predictions for smaller entities into predictions for bigger entities. Hence we go with "loan_id". 
+If we do not know for which entity to perform a prediction, it is the best to make the prediction for the smallest entity we have, because we can always aggregate predictions for smaller entities into predictions for bigger entities. Hence, we go with "loan_id". 
 
 At last, we may optionally define a time when we want to have the prediction. In our example, we want to have the prediction at the time of the loan application and we set target timestamp to "date" column. Nevertheless, if the prediction doesn't depend on history (like in prediction of toxicity of a molecule), target timestamp can be left unfilled.
 
@@ -44,11 +44,21 @@ Patterns define how to transform relational data into predictors (also known as 
 
 # Settings
 If target timestamp is defined, it is necessary to revise two parameters:
-  1. **Window size**: how long history to use to make the prediction
-  2. **Blackout**: how much of the most recent history to ignore
+  1. **Window size**: how long history to use to make the prediction (in GUI called "lag")
+  2. **Blackout**: how much of the most recent history to ignore (in GUI called "lead")
 
 Sometimes it can be practical to not use all the available history to make predictions. Sometimes it can be better to use just records for the last year because all older history is stored on some slow tapes... The length of the history to use is defined with window size.
 
 Furthermore, it commonly takes some time until all the data gets into the data-warehouse. If the data in the data-warehouse lags behind the wall time 1 day, then if we want to get a prediction "now", data from the last day are going to be missing. To simulate the lag, blackout can be set. Note that blackout is just a convenience - the same result can be obtained by using appropriately shifted target timestamp.
 
 Both, window size and blackout, can be set in units like: second, day, month and year.
+
+# Result
+Predictor Factory produces following tables in the output schema:
+  1. **mainSample**: contains the top features as measured with penalized Chi2
+  2. journal: contains metadata about the features like the used SQL query or run time
+  3. predictor*: a temporary table with a computed feature
+  4. propagated_*: a temporary table which was produced by joining one of the original tables with the target table
+
+## Penalized Chi2
+The best features are selected with a univariate feature selection method based on Chi2. The disadvantage of Chi2 is that it favors nominal attributes with high cardinality (attributes with many unique values). This bias is not favorable because it may lead into selection of id-like attributes that have generalization ability. Hence, the penalized Chi2 is used (the difference between Chi2 and penalized Chi2 is similar to difference between Information Gain and Information Gain Ratio). 
