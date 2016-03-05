@@ -13,6 +13,11 @@ Just note that if you are connecting to Microsoft SQL Server, you have to permit
 # Demo data
 An example database with data from a bank is freely available at [https://relational.fit.cvut.cz](https://relational.fit.cvut.cz/dataset/Financial). To try Predictor Factory you don't have to download the data and setup a database - you can just directly connect Predictor Factory to the example database. 
 
+## Own data
+There are some requirements on the database to be processable with Predictor Factory:
+  1. The tables must be linked together with foreign key constrains
+  2. The database must contain a so called "Target table" with the content described in the following paragraph
+
 # Target identification 
 If you want to make a prediction based on your data in your database, you have to clarify yourself 3 things:
   1. **Target attribute**: which variable do you want to predict
@@ -29,7 +34,7 @@ If we do not know for which entity to perform a prediction, it is the best to ma
 
 At last, we may optionally define a time when we want to have the prediction. In our example, we want to have the prediction at the time of the loan application and we set target timestamp to "date" column. Nevertheless, if the prediction doesn't depend on history (like in prediction of toxicity of a molecule), target timestamp can be left unfilled.
 
-Predictor Factory has a limitation that it requires that all these 3 columns are defined in a single table called **Target table**. If such table doesn't in the database, it has to be created.
+Predictor Factory has a limitation that it requires that all these 3 columns are defined in a single table called **Target table**. If such table doesn't exist in the database, it has to be created.
 
 # Selection of the tables and columns
 Since we may have a hunch about which tables and columns are useful for the prediction, and which are not, we can greatly accelerate the propositionalization by ignoring irrelevant tables and columns.
