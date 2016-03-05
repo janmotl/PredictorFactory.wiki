@@ -42,6 +42,8 @@ Since we may have a hunch about which tables and columns are useful for the pred
 # Patterns
 Patterns define how to transform relational data into predictors (also known as "features"). Generally, more patterns you try, better features you get. But there is a tradeoff - more patterns mean higher run time of Predictor Factory.
 
+If you want to quickly get some results, use just "Aggregate" and "Direct field" patterns.
+
 # Settings
 If target timestamp is defined, it is necessary to revise two parameters:
   1. **Window size**: how long history to use to make the prediction (in GUI called "lag")
